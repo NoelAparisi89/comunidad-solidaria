@@ -5,215 +5,241 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comunidad Solidaria</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            color: white;
+            padding: 2rem;
+            text-align: center;
         }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
         nav {
-            background: white;
-            padding: 15px 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            margin-top: 1rem;
         }
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-            justify-content: center;
-            align-items: center;
-        }
+        
         nav a {
-            color: #2c3e50;
+            color: white;
             text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
         }
-        nav a:hover { color: #667eea; }
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 40px;
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        h1 { color: #2c3e50; font-size: 36px; margin-bottom: 20px; text-align: center; }
-        h2 { color: #2c3e50; font-size: 28px; margin: 30px 0 20px; }
-        p { color: #7f8c8d; font-size: 18px; line-height: 1.6; margin-bottom: 20px; }
-        .hero { text-align: center; padding: 40px 20px; }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
         form {
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 1rem;
         }
-        input, textarea, select {
-            padding: 12px;
+        
+        input, textarea {
+            padding: 0.8rem;
             border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 16px;
-            font-family: inherit;
+            border-radius: 5px;
+            font-size: 1rem;
             transition: border-color 0.3s;
         }
-        input:focus, textarea:focus, select:focus {
+        
+        input:focus, textarea:focus {
             outline: none;
             border-color: #667eea;
         }
-        textarea { min-height: 120px; resize: vertical; }
-        .btn {
-            background: #2ecc71;
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 15px 30px;
+            padding: 1rem 2rem;
             border: none;
-            border-radius: 50px;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: 600;
+            border-radius: 5px;
+            font-size: 1rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn:hover {
-            background: #27ae60;
+        
+        button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
         }
-        .btn:disabled {
-            background: #95a5a6;
-            cursor: not-allowed;
-            transform: none;
+        
+        button:active {
+            transform: translateY(0);
         }
-        .status {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border-left: 4px solid #28a745;
+        
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
         }
-        .error {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border-left: 4px solid #dc3545;
-        }
-        .section {
-            margin: 40px 0;
-            padding: 30px;
-            background: #f8f9fa;
-            border-radius: 15px;
-        }
-        .hidden { display: none; }
-        #loading {
+        
+        .donation-amount {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
             text-align: center;
-            padding: 20px;
-            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .donation-amount:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+        
+        .donation-amount.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f44336;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            display: none;
         }
     </style>
 </head>
 <body>
+    <header>
+        <h1>🤝 Comunidad Solidaria</h1>
+        <p>Conectando corazones, construyendo esperanza</p>
+        <nav>
+            <a href="#necesitas-ayuda">Necesito Ayuda</a>
+            <a href="#ofrecer-ayuda">Ofrecer Ayuda</a>
+            <a href="#donaciones">Donar</a>
+        </nav>
+    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#inicio">🏠 Inicio</a></li>
-            <li><a href="#ayuda">🙏 Solicitar Ayuda</a></li>
-            <li><a href="#voluntario">❤️ Ser Voluntario</a></li>
-            <li><a href="#donar">💰 Donar</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <div id="inicio" class="hero">
-            <h1>🌟 Comunidad Solidaria</h1>
-            <p>Plataforma de Donaciones, Intercambios y Voluntariado</p>
-            <p>La plataforma que une personas, empresas y ONGs para crear un impacto real en tu comunidad</p>
-        </div>
-
-        <div id="loading" class="hidden">
-            <p>⏳ Procesando...</p>
-        </div>
-
-        <!-- Sección Solicitar Ayuda -->
-        <div id="ayuda" class="section">
-            <h2>🙏 ¿Necesitas Ayuda?</h2>
-            <p>Describe tu necesidad y la comunidad te apoyará</p>
-            <form id="formAyuda">
-                <input type="text" name="nombre" placeholder="Tu nombre completo" required>
-                <input type="email" name="email" placeholder="Tu email" required>
-                <input type="tel" name="telefono" placeholder="Tu teléfono">
-                <select name="categoria" required>
-                    <option value="">Selecciona una categoría</option>
-                    <option value="alimentos">Alimentos</option>
-                    <option value="vivienda">Vivienda</option>
-                    <option value="salud">Salud</option>
-                    <option value="educacion">Educación</option>
-                    <option value="trabajo">Trabajo</option>
-                    <option value="otro">Otro</option>
-                </select>
-                <textarea name="descripcion" placeholder="Cuéntanos tu necesidad en detalle..." required></textarea>
-                <button type="submit" class="btn">Enviar Solicitud</button>
+    <main>
+        <section id="necesitas-ayuda">
+            <h2>¿Necesitas Ayuda?</h2>
+            <p>No estás solo. Cuéntanos tu situación y conectaremos contigo.</p>
+            <div id="mensaje-ayuda-success" class="success-message"></div>
+            <div id="mensaje-ayuda-error" class="error-message"></div>
+            <form id="form-ayuda">
+                <input type="text" id="nombre-ayuda" placeholder="Tu nombre completo" required>
+                <input type="email" id="email-ayuda" placeholder="Email de contacto" required>
+                <input type="tel" id="telefono-ayuda" placeholder="Teléfono (opcional)">
+                <textarea id="descripcion-ayuda" placeholder="Describe tu situación y cómo podemos ayudarte" required></textarea>
+                <button type="submit">Enviar Solicitud</button>
             </form>
-            <div id="statusAyuda" class="hidden"></div>
-        </div>
+        </section>
 
-        <!-- Sección Ser Voluntario -->
-        <div id="voluntario" class="section">
-            <h2>❤️ Ser Voluntario</h2>
-            <p>Comparte tu tiempo y habilidades con quienes lo necesitan</p>
-            <form id="formVoluntario">
-                <input type="text" name="nombre" placeholder="Tu nombre completo" required>
-                <input type="email" name="email" placeholder="Tu email" required>
-                <input type="tel" name="telefono" placeholder="Tu teléfono">
-                <select name="habilidad" required>
-                    <option value="">¿En qué puedes ayudar?</option>
-                    <option value="educacion">Educación/Clases</option>
-                    <option value="tecnologia">Tecnología</option>
-                    <option value="construccion">Construcción/Reparaciones</option>
-                    <option value="salud">Salud/Cuidados</option>
-                    <option value="legal">Asesoría Legal</option>
-                    <option value="transporte">Transporte</option>
-                    <option value="otro">Otro</option>
-                </select>
-                <textarea name="disponibilidad" placeholder="Cuéntanos tu disponibilidad y experiencia..." required></textarea>
-                <button type="submit" class="btn">Registrarme como Voluntario</button>
+        <section id="ofrecer-ayuda">
+            <h2>¿Quieres Ser Voluntario?</h2>
+            <p>Tu tiempo y habilidades pueden cambiar vidas.</p>
+            <div id="mensaje-voluntario-success" class="success-message"></div>
+            <div id="mensaje-voluntario-error" class="error-message"></div>
+            <form id="form-voluntario">
+                <input type="text" id="nombre-voluntario" placeholder="Tu nombre completo" required>
+                <input type="email" id="email-voluntario" placeholder="Email de contacto" required>
+                <input type="tel" id="telefono-voluntario" placeholder="Teléfono (opcional)">
+                <textarea id="habilidades" placeholder="¿En qué áreas puedes colaborar? (ej: apoyo emocional, logística, educación, etc.)" required></textarea>
+                <button type="submit">Registrarme como Voluntario</button>
             </form>
-            <div id="statusVoluntario" class="hidden"></div>
-        </div>
+        </section>
 
-        <!-- Sección Donar -->
-        <div id="donar" class="section">
-            <h2>💰 Hacer una Donación</h2>
-            <p>Tu aporte ayuda a quienes más lo necesitan</p>
-            <form id="formDonar">
-                <input type="text" name="nombre" placeholder="Tu nombre completo" required>
-                <input type="email" name="email" placeholder="Tu email" required>
-                <input type="number" name="monto" placeholder="Monto a donar (€)" min="1" required>
-                <textarea name="mensaje" placeholder="Mensaje opcional..."></textarea>
-                <button type="submit" class="btn">Proceder al Pago</button>
-            </form>
-            <div id="statusDonar" class="hidden"></div>
-        </div>
+        <section id="donaciones">
+            <h2>Haz una Donación</h2>
+            <p>Cada contribución hace la diferencia en la vida de alguien.</p>
+            
+            <h3>Selecciona un monto o ingresa el tuyo:</h3>
+            <div class="donation-options">
+                <div class="donation-amount" data-amount="5">5€</div>
+                <div class="donation-amount" data-amount="10">10€</div>
+                <div class="donation-amount" data-amount="25">25€</div>
+                <div class="donation-amount" data-amount="50">50€</div>
+                <div class="donation-amount" data-amount="100">100€</div>
+            </div>
+            
+            <input type="number" id="custom-amount" placeholder="O ingresa otro monto" min="1" style="margin: 1rem 0;">
+            
+            <div id="mensaje-donacion-error" class="error-message"></div>
+            <button id="btn-donar">Proceder al Pago</button>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background: #f5f7ff; border-radius: 5px;">
+                <h4>Otras formas de donar:</h4>
+                <p><strong>Transferencia bancaria:</strong> ES00 0000 0000 0000 0000 0000</p>
+                <p><strong>Bizum:</strong> 000000</p>
+            </div>
+        </section>
+    </main>
 
-        <div class="status">
-            <strong>✅ Sistema Activo</strong><br>
-            La aplicación está funcionando correctamente y lista para recibir solicitudes
-        </div>
-    </div>
+    <footer>
+        <p>&copy; 2025 Comunidad Solidaria | Juntos construimos un mundo mejor</p>
+    </footer>
 
-    <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-        // Configuración de Firebase
         const firebaseConfig = {
-            apiKey: "AIzaSyCfoB26UHUvQ5GbMEdnQ6vnDchrJeJ2gss",
+            apiKey: "AIzaSyCfoB2GuHUvQ5GbMEdnQ6vnDchrJeJ2gss",
             authDomain: "comunidad-solidaria-4db84.firebaseapp.com",
             projectId: "comunidad-solidaria-4db84",
             storageBucket: "comunidad-solidaria-4db84.firebasestorage.app",
@@ -222,118 +248,110 @@
             measurementId: "G-9XJWZRFEPH"
         };
 
-        // Inicializar Firebase
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Función para mostrar mensajes
-        function mostrarMensaje(elementId, mensaje, esError = false) {
-            const elemento = document.getElementById(elementId);
-            elemento.className = esError ? 'error' : 'status';
-            elemento.innerHTML = mensaje;
-            elemento.classList.remove('hidden');
-            setTimeout(() => elemento.classList.add('hidden'), 5000);
-        }
-
-        // Función para mostrar/ocultar loading
-        function toggleLoading(mostrar) {
-            document.getElementById('loading').classList.toggle('hidden', !mostrar);
-        }
-
-        // Manejador del formulario de solicitud de ayuda
-        document.getElementById('formAyuda').addEventListener('submit', async (e) => {
+        document.getElementById('form-ayuda').addEventListener('submit', async (e) => {
             e.preventDefault();
-            toggleLoading(true);
             
-            const formData = new FormData(e.target);
             const data = {
-                nombre: formData.get('nombre'),
-                email: formData.get('email'),
-                telefono: formData.get('telefono') || 'No proporcionado',
-                categoria: formData.get('categoria'),
-                descripcion: formData.get('descripcion'),
-                fecha: serverTimestamp(),
-                estado: 'pendiente'
+                nombre: document.getElementById('nombre-ayuda').value,
+                email: document.getElementById('email-ayuda').value,
+                telefono: document.getElementById('telefono-ayuda').value,
+                descripcion: document.getElementById('descripcion-ayuda').value,
+                tipo: 'solicitud_ayuda',
+                fecha: serverTimestamp()
             };
 
             try {
-                const docRef = await addDoc(collection(db, 'solicitudes_ayuda'), data);
-                mostrarMensaje('statusAyuda', '✅ Tu solicitud ha sido enviada correctamente. Referencia: ' + docRef.id);
-                e.target.reset();
+                await addDoc(collection(db, 'solicitudes'), data);
+                document.getElementById('mensaje-ayuda-success').textContent = '✓ Solicitud enviada correctamente. Te contactaremos pronto.';
+                document.getElementById('mensaje-ayuda-success').style.display = 'block';
+                document.getElementById('form-ayuda').reset();
+                
+                setTimeout(() => {
+                    document.getElementById('mensaje-ayuda-success').style.display = 'none';
+                }, 5000);
             } catch (error) {
+                document.getElementById('mensaje-ayuda-error').textContent = 'Error al enviar. Intenta de nuevo.';
+                document.getElementById('mensaje-ayuda-error').style.display = 'block';
                 console.error('Error:', error);
-                mostrarMensaje('statusAyuda', '❌ Error al enviar la solicitud. Por favor inténtalo de nuevo.', true);
-            } finally {
-                toggleLoading(false);
             }
         });
 
-        // Manejador del formulario de voluntario
-        document.getElementById('formVoluntario').addEventListener('submit', async (e) => {
+        document.getElementById('form-voluntario').addEventListener('submit', async (e) => {
             e.preventDefault();
-            toggleLoading(true);
             
-            const formData = new FormData(e.target);
             const data = {
-                nombre: formData.get('nombre'),
-                email: formData.get('email'),
-                telefono: formData.get('telefono') || 'No proporcionado',
-                habilidad: formData.get('habilidad'),
-                disponibilidad: formData.get('disponibilidad'),
-                fecha: serverTimestamp(),
-                estado: 'activo'
+                nombre: document.getElementById('nombre-voluntario').value,
+                email: document.getElementById('email-voluntario').value,
+                telefono: document.getElementById('telefono-voluntario').value,
+                habilidades: document.getElementById('habilidades').value,
+                tipo: 'voluntario',
+                fecha: serverTimestamp()
             };
 
             try {
-                const docRef = await addDoc(collection(db, 'voluntarios'), data);
-                mostrarMensaje('statusVoluntario', '✅ ¡Gracias por registrarte! Te contactaremos pronto. ID: ' + docRef.id);
-                e.target.reset();
+                await addDoc(collection(db, 'voluntarios'), data);
+                document.getElementById('mensaje-voluntario-success').textContent = '✓ ¡Gracias por unirte! Te contactaremos pronto.';
+                document.getElementById('mensaje-voluntario-success').style.display = 'block';
+                document.getElementById('form-voluntario').reset();
+                
+                setTimeout(() => {
+                    document.getElementById('mensaje-voluntario-success').style.display = 'none';
+                }, 5000);
             } catch (error) {
+                document.getElementById('mensaje-voluntario-error').textContent = 'Error al enviar. Intenta de nuevo.';
+                document.getElementById('mensaje-voluntario-error').style.display = 'block';
                 console.error('Error:', error);
-                mostrarMensaje('statusVoluntario', '❌ Error al registrarte. Por favor inténtalo de nuevo.', true);
-            } finally {
-                toggleLoading(false);
             }
         });
 
-        // Manejador del formulario de donaciones
-        document.getElementById('formDonar').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            toggleLoading(true);
+        let selectedAmount = 0;
+
+        document.querySelectorAll('.donation-amount').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.donation-amount').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedAmount = parseInt(this.dataset.amount);
+                document.getElementById('custom-amount').value = '';
+            });
+        });
+
+        document.getElementById('custom-amount').addEventListener('input', function() {
+            document.querySelectorAll('.donation-amount').forEach(b => b.classList.remove('selected'));
+            selectedAmount = parseInt(this.value) || 0;
+        });
+
+        document.getElementById('btn-donar').addEventListener('click', async () => {
+            const amount = selectedAmount || parseInt(document.getElementById('custom-amount').value);
             
-            const formData = new FormData(e.target);
-            const data = {
-                nombre: formData.get('nombre'),
-                email: formData.get('email'),
-                monto: parseFloat(formData.get('monto')),
-                mensaje: formData.get('mensaje') || 'Sin mensaje',
-                fecha: serverTimestamp(),
-                estado: 'pendiente'
-            };
+            if (!amount || amount < 1) {
+                document.getElementById('mensaje-donacion-error').textContent = 'Por favor selecciona o ingresa un monto válido.';
+                document.getElementById('mensaje-donacion-error').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('mensaje-donacion-error').style.display = 'none';
+                }, 3000);
+                return;
+            }
 
             try {
-                // Guardar en Firebase primero
-                const docRef = await addDoc(collection(db, 'donaciones'), data);
+                await addDoc(collection(db, 'donaciones'), {
+                    monto: amount,
+                    fecha: serverTimestamp(),
+                    estado: 'pendiente'
+                });
+
+                alert(`Procesando donación de ${amount}€. En producción, esto redirigirá a Stripe.`);
                 
-                // Aquí integrarías Stripe para el pago real
-                // Por ahora simulamos el proceso
-                mostrarMensaje('statusDonar', '✅ ¡Gracias por tu donación de €' + data.monto + '! Referencia: ' + docRef.id);
-                
-                // En producción, aquí redirigirías a Stripe:
-                // const stripe = Stripe('pk_test_51SXIKy9w9HnhvsFE...');
-                // window.location.href = 'stripe_checkout_url';
-                
-                e.target.reset();
             } catch (error) {
                 console.error('Error:', error);
-                mostrarMensaje('statusDonar', '❌ Error al procesar la donación. Inténtalo de nuevo.', true);
-            } finally {
-                toggleLoading(false);
+                document.getElementById('mensaje-donacion-error').textContent = 'Error al procesar. Intenta de nuevo.';
+                document.getElementById('mensaje-donacion-error').style.display = 'block';
             }
         });
 
-        console.log('✅ Aplicación inicializada correctamente');
+        window.db = db;
     </script>
-
 </body>
 </html>
